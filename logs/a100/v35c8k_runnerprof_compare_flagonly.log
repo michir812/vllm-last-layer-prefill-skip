@@ -1,0 +1,27 @@
+$ python bench_vllm.py --compare results/a100/v35c8k_runnerprof_base.json results/a100/v35c8k_runnerprof_flagonly.json
+Input: base = text (war_and_peace.txt, 783,079 tokens in total)
+
+[Prefill] (whole generate, max_tokens=1)
+ seq_len    base ms   patch ms   x (median)    x (min)      noise
+    1024       63.3       63.5       0.997x     0.974x      ±1.3%
+   65536     2016.8     2010.7       1.003x     1.003x      ±0.6%
+
+[Decode] (per token, 64 tokens generated; about 1.000x means no effect)
+ seq_len base ms/tok patch ms/tok  speedup     tokens
+    1024      38.067       39.187   0.971x      match
+   65536      37.729       38.051   0.992x      match
+
+[Runner time] (ms/step, CPU time; base -> flagonly)
+method                                   base   flagonly     diff
+execute_model                          48.519     49.072   +0.553
+_update_states                          0.175      0.171   -0.004
+_prepare_inputs                         1.765      1.778   +0.013
+_build_attention_metadata               0.716      0.814   +0.098
+_prepare_kv_sharing_fast_prefill        0.000      0.072   +0.072
+_preprocess                             0.020      0.019   -0.000
+_model_forward                         45.422     45.860   +0.438
+sample_tokens                           0.437      0.441   +0.004
+_sample                                 0.179      0.183   +0.004
+_bookkeeping_sync                       0.057      0.058   +0.001
+
+Note: bound A is the value from profile_vllm.py (relative to the decoder-layer time). The whole generate also includes work outside the decoder layers, so the measured speedup is naturally a bit smaller

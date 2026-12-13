@@ -1,0 +1,16 @@
+$ python bench_vllm.py --compare results/a100/v35_check_default_base.json results/a100/v35_check_default_patched.json
+Input: base = text (war_and_peace.txt, 783,079 tokens in total)
+
+[Output equivalence] (chunked prefill 2048 tokens, 4 requests processed together)
+prompt len       tokens    first diverge   max top1 lp diff     min top2 gap   median near(<0.125)
+       300        match                -           2.07e-02           0.0000    0.750         1/32
+             base output   :  of⏎trouble? Can one be happy in a world of misery
+      1500        match                -           6.87e-02           0.0000    0.875         1/32
+             base output   :  know⏎that the Dowager Empress has been very kind 
+      3000        match                -           1.30e-02           0.0000    0.875         2/32
+             base output   : Enghien⏎had been killed by a Frenchman, and that t
+      6000        match                -           6.85e-03           0.0000    1.000         1/32
+             base output   :  the dying duc. But as a statesman he was a⏎monstr
+patched forward calls: 6
+Note: in bf16, a different computation order can change logprobs by ~1e-2, and when the top-2 candidates are nearly tied, the outputs can diverge partway
+Note: top2 gap = gap between the top-1 and top-2 logprobs at each generation step of the baseline (up to the divergence). near = number of steps where that gap is below 0.125 (about 2 bf16 steps for Qwen, 1 step for Gemma)

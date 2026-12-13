@@ -1,0 +1,21 @@
+$ python bench_vllm.py --compare results/a100/g26_check_odd_base.json results/a100/g26_check_odd_patched.json
+Input: base = text (war_and_peace.txt, 774,037 tokens in total)
+
+[Output equivalence] (chunked prefill 2048 tokens, 4 requests processed together)
+prompt len       tokens    first diverge   max top1 lp diff     min top2 gap   median near(<0.125)
+       777     MISMATCH                3           1.79e-02           0.0625    1.758          1/4
+             base output   :  has become the enemy not of one state but of the 
+             patched output:  has become the hydra of war.”⏎⏎“Yes, yes, that is
+             details at divergence step 3:
+               base   : base's choice 13550 = -1.4551, patched's choice 11758 = -1.5176
+               patched: base's choice 13550 = -1.4730, patched's choice 11758 = -1.4730
+               -> top-2 gap in base: 0.0625 (at or below the logprob error level = swap of near-tied candidates)
+      4500        match                -           1.56e-02           0.0000    1.250         1/32
+             base output   :  arm on the back of the sofa and⏎looked at the vic
+       123        match                -           5.81e-02           0.0000    1.000         3/32
+             base output   :  smile.⏎⏎“I am very glad to have met you,” she sai
+      2049        match                -           1.23e-03           0.0000    1.000         3/32
+             base output   :  for you,” said⏎Prince Vasíli, “but I have no infl
+patched forward calls: 4
+Note: in bf16, a different computation order can change logprobs by ~1e-2, and when the top-2 candidates are nearly tied, the outputs can diverge partway
+Note: top2 gap = gap between the top-1 and top-2 logprobs at each generation step of the baseline (up to the divergence). near = number of steps where that gap is below 0.125 (about 2 bf16 steps for Qwen, 1 step for Gemma)

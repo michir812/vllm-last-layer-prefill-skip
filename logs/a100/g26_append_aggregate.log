@@ -1,0 +1,17 @@
+$ python aggregate_decode.py --base "results/a100/g26_append_base_*.json" --patched "results/a100/g26_append_patched_*.json"
+base: 2 processes: results/a100/g26_append_base_1.json, results/a100/g26_append_base_2.json
+patched: 2 processes: results/a100/g26_append_patched_1.json, results/a100/g26_append_patched_2.json
+
+[Prefill ms of the appended part (history+append, prefix cache on)] (median per process, averaged across processes)
+     seq_len  base mean    ± (procs)  patch mean    ± (procs)  speedup      diff        verdict
+    4096+128     84.124        1.887      84.667        0.367   0.994x   +0.543ms   within noise
+    4096+512     85.867        1.297      85.057        2.145   1.010x   -0.810ms   within noise
+   4096+2048    177.339        1.105     165.489        0.563   1.072x  -11.850ms    significant
+   16384+128    108.893        0.091     104.075        1.785   1.046x   -4.818ms    significant
+   16384+512    120.539        1.227     111.699        0.651   1.079x   -8.840ms    significant
+  16384+2048    304.809        1.734     272.059        1.020   1.120x  -32.750ms    significant
+   65536+128    207.599        1.125     194.567        0.756   1.067x  -13.032ms    significant
+   65536+512    317.082        0.698     283.707        0.146   1.118x  -33.375ms    significant
+  65536+2048    838.319        2.289     708.459        2.019   1.183x -129.860ms    significant
+
+speedup = base / patched (>1 means the patched version is faster). verdict: whether the difference of the means exceeds about twice the error expected from the process-to-process variation

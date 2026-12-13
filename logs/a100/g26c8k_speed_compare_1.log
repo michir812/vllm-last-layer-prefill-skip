@@ -1,0 +1,20 @@
+$ python bench_vllm.py --compare results/a100/g26c8k_speed_base_1.json results/a100/g26c8k_speed_patched_1.json --profile-json results/a100/profile_g26_c8k.json
+Input: base = text (war_and_peace.txt, 774,037 tokens in total)
+
+[Prefill] (whole generate, max_tokens=1)
+ seq_len    base ms   patch ms   x (median)    x (min)      noise  bound A
+    1024       85.1       83.4       1.020x     1.019x      ±0.4%   1.036x
+    4096      271.7      264.2       1.029x     1.017x      ±4.7%   1.053x
+   16384     1399.8     1278.7       1.095x     1.101x      ±0.7%   1.108x
+   32768     3923.4     3447.3       1.138x     1.141x      ±0.2%   1.147x
+   65536    12552.4    10650.0       1.179x     1.177x      ±0.2%   1.183x
+
+[Decode] (per token, 64 tokens generated; about 1.000x means no effect)
+ seq_len base ms/tok patch ms/tok  speedup     tokens
+    1024      74.526       73.582   1.013x      match
+    4096      72.082       72.304   0.997x      match
+   16384      72.334       72.853   0.993x      match
+   32768      72.897       72.828   1.001x      match
+   65536      73.389       73.072   1.004x      match
+
+Note: bound A is the value from profile_vllm.py (relative to the decoder-layer time). The whole generate also includes work outside the decoder layers, so the measured speedup is naturally a bit smaller

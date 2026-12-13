@@ -1,0 +1,16 @@
+$ python bench_vllm.py --compare results/a100/v35_check_odd_base.json results/a100/v35_check_odd_patched.json
+Input: base = text (war_and_peace.txt, 783,079 tokens in total)
+
+[Output equivalence] (chunked prefill 2048 tokens, 4 requests processed together)
+prompt len       tokens    first diverge   max top1 lp diff     min top2 gap   median near(<0.125)
+       777        match                -           4.82e-03           0.0000    0.438         4/32
+             base output   :  good and so wonderful that⏎he will not be able to
+      4500        match                -           1.14e-03           0.0000    1.063         1/32
+             base output   :  no one, to be the center of attention.⏎⏎“Hélène,”
+       123        match                -           2.32e-03           0.0000    0.625         3/32
+             base output   :  occasionally at the vicomte,⏎whom she had not see
+      2049        match                -           3.93e-06           0.0000    0.625         2/32
+             base output   : ⏎⏎“Very well, my dear,” said the old man, “he is a
+patched forward calls: 4
+Note: in bf16, a different computation order can change logprobs by ~1e-2, and when the top-2 candidates are nearly tied, the outputs can diverge partway
+Note: top2 gap = gap between the top-1 and top-2 logprobs at each generation step of the baseline (up to the divergence). near = number of steps where that gap is below 0.125 (about 2 bf16 steps for Qwen, 1 step for Gemma)

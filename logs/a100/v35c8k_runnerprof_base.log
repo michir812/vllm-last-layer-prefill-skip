@@ -1,0 +1,90 @@
+$ python bench_vllm.py --model Qwen/Qwen3.5-2B --mode base --task speed --prompt-file war_and_peace.txt --seq-lens 1024,65536 --max-num-batched-tokens 8192 --profile-runner  --json results/a100/v35c8k_runnerprof_base.json
+W1202 11:31:04.040000 119896 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 11:31:04.040000 119896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 11:31:04.041000 119896 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Model: Qwen/Qwen3.5-2B / mode=base / task=speed / runner=v1 / eager=yes / vLLM 0.33.0 / torch 2.14.0+cu130
+(MainProcess pid=119896) INFO 12-02 11:31:14 [startup.py:96] non-default args: {'max_model_len': 65616, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 8192, 'max_num_seqs': 1, 'disable_log_stats': True, 'enforce_eager': True, 'language_model_only': True, 'model': 'Qwen/Qwen3.5-2B'}
+(MainProcess pid=119896) WARNING 12-02 11:31:15 [arg_utils.py:1984] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=119896) INFO 12-02 11:31:15 [model.py:744] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=119896) INFO 12-02 11:31:15 [model.py:2170] Using max model len 65616
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1563.68it/s]
+(MainProcess pid=119896) INFO 12-02 11:31:16 [model.py:964] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=119896) INFO 12-02 11:31:16 [model.py:1021] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=119896) INFO 12-02 11:31:16 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/1 [00:00<?, ?it/s]Parse safetensors files: 100%|██████████| 1/1 [00:00<00:00,  3.01it/s]Parse safetensors files: 100%|██████████| 1/1 [00:00<00:00,  3.00it/s]
+(MainProcess pid=119896) WARNING 12-02 11:31:17 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=119896) WARNING 12-02 11:31:17 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=119896) INFO 12-02 11:31:17 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=119896) INFO 12-02 11:31:17 [vllm.py:2005] Cudagraph is disabled under eager mode
+(MainProcess pid=119896) INFO 12-02 11:31:17 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=119896) INFO 12-02 11:31:22 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen3.5-2B', speculative_config=None, tokenizer='Qwen/Qwen3.5-2B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65616, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3.5-2B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=119896) INFO 12-02 11:31:22 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_65d18b3de3c34dc69ef3d792df82106f backend=nccl
+(MainProcess pid=119896) INFO 12-02 11:31:23 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=119896) INFO 12-02 11:31:24 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=119896) INFO 12-02 11:31:24 [gpu_model_runner.py:4978] Starting to load model Qwen/Qwen3.5-2B...
+(MainProcess pid=119896) INFO 12-02 11:31:25 [cuda.py:567] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(MainProcess pid=119896) INFO 12-02 11:31:25 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(MainProcess pid=119896) INFO 12-02 11:31:25 [qwen_gdn_linear_attn.py:300] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(MainProcess pid=119896) INFO 12-02 11:31:25 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=119896) INFO 12-02 11:31:25 [flash_attn.py:1122] Using FlashAttention version 2
+(MainProcess pid=119896) INFO 12-02 11:31:25 [base_loader.py:82] Initializing model took 0.300273 seconds
+(MainProcess pid=119896) INFO 12-02 11:31:25 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 4.24 GiB. Available RAM: 161.94 GiB.
+(MainProcess pid=119896) INFO 12-02 11:31:25 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=119896) WARNING 12-02 11:31:26 [utils.py:333] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.09s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.09s/it]
+
+(MainProcess pid=119896) INFO 12-02 11:31:26 [default_loader.py:506] Loading weights took 1.16 seconds
+(MainProcess pid=119896) INFO 12-02 11:31:29 [gpu_model_runner.py:5088] Model loading took 3.56 GiB memory and 2.911956 seconds
+(MainProcess pid=119896) INFO 12-02 11:31:29 [torch_utils.py:281] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=119896) INFO 12-02 11:31:29 [interface.py:1108] Setting attention block size to 544 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=119896) INFO 12-02 11:31:29 [interface.py:1132] Padding mamba page size by 2.64% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=119896) INFO 12-02 11:31:29 [utils.py:381] Using LBNHC KV cache layout.
+(MainProcess pid=119896) INFO 12-02 11:31:32 [gpu_worker.py:772] Available KV cache memory: 63.26 GiB
+(MainProcess pid=119896) INFO 12-02 11:31:32 [kv_cache_utils.py:1147] GPU KV cache size: 5,376,807 tokens, Maximum concurrency for 65,616 tokens per request: 81.94x
+(MainProcess pid=119896) INFO 12-02 11:31:32 [kv_cache_utils.py:865] kv cache group sizes (65616, 65616, 65616, 544)
+(MainProcess pid=119896) INFO 12-02 11:31:32 [kv_cache_utils.py:866] kv lcm block sizes 2230944
+(MainProcess pid=119896) INFO 12-02 11:31:33 [qwen_triton_warmup.py:370] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(MainProcess pid=119896) INFO 12-02 11:31:33 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(MainProcess pid=119896) INFO 12-02 11:31:33 [gpu_worker.py:1066] Free memory on device (78.72/79.25 GiB) on startup. Desired GPU memory utilization is (0.85, 67.36 GiB). Actual usage is 3.67 GiB for consumed memory (weights + non-torch), 0.43 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=67770259047` (63.12 GiB) to fit into requested memory, or `--kv-cache-memory=79968317440` (74.48 GiB) to fully utilize gpu memory. Current kv cache memory in use is 63.26 GiB.
+(MainProcess pid=119896) INFO 12-02 11:31:33 [core.py:412] init engine (profile, create kv cache, warmup model) took 4.61 s
+(MainProcess pid=119896) INFO 12-02 11:31:36 [hf.py:736] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+Input: text file
+  war_and_peace.txt (encoding utf-8, cleanup gutenberg, 3,206,589 chars)
+  Tokens (total): 783,079
+  Leading BOS: no
+  Head: WAR AND PEACE⏎⏎By Leo Tolstoy/Tolstoi⏎⏎ …
+ seq_len  prefill med ms      min    stdev  Decode ms/tok    stdev
+    1024            63.3     61.7      0.8         38.067    0.438
+   65536          2016.8   2011.3      3.7         37.729    0.284
+
+[Runner time] (mean over 695 steps of generation including decode; CPU time, ms/step)
+  execute_model                        48.519
+  _update_states                        0.175
+  _prepare_inputs                       1.765
+  _build_attention_metadata             0.716
+  _preprocess                           0.020
+  _model_forward                       45.422
+  sample_tokens                         0.437
+  _sample                               0.179
+  _bookkeeping_sync                     0.057
+Saved JSON: results/a100/v35c8k_runnerprof_base.json

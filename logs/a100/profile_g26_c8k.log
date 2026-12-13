@@ -1,0 +1,87 @@
+$ python profile_vllm.py --model google/gemma-4-26B-A4B --seq-lens 1024,4096,16384,32768,65536 --prompt-file war_and_peace.txt --max-num-batched-tokens 8192 --per-layer --gpu-memory-utilization 0.92 --json results/a100/profile_g26_c8k.json
+W1202 09:35:13.963000 85553 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 09:35:13.964000 85553 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 09:35:13.965000 85553 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=85553) INFO 12-02 09:35:23 [startup.py:96] non-default args: {'max_model_len': 65552, 'enable_prefix_caching': False, 'max_num_batched_tokens': 8192, 'max_num_seqs': 1, 'disable_log_stats': True, 'enforce_eager': True, 'language_model_only': True, 'model': 'google/gemma-4-26B-A4B'}
+(MainProcess pid=85553) WARNING 12-02 09:35:23 [arg_utils.py:1984] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=85553) INFO 12-02 09:35:23 [model.py:744] Resolved architecture: Gemma4ForConditionalGeneration
+(MainProcess pid=85553) INFO 12-02 09:35:23 [model.py:2170] Using max model len 65552
+(MainProcess pid=85553) WARNING 12-02 09:35:23 [model.py:1116] Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1481.24it/s]
+(MainProcess pid=85553) INFO 12-02 09:35:27 [model.py:964] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=85553) INFO 12-02 09:35:27 [model.py:1021] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=85553) INFO 12-02 09:35:27 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=85553) INFO 12-02 09:35:27 [config.py:364] Gemma4 model has heterogeneous head dimensions {'sliding_attention': 256, 'full_attention': 512}. FA4 not available, forcing TRITON_ATTN backend.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  2.08it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  2.75it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  2.62it/s]
+(MainProcess pid=85553) WARNING 12-02 09:35:28 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=85553) WARNING 12-02 09:35:28 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=85553) INFO 12-02 09:35:28 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=85553) INFO 12-02 09:35:28 [vllm.py:2005] Cudagraph is disabled under eager mode
+(MainProcess pid=85553) INFO 12-02 09:35:28 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=85553) INFO 12-02 09:35:36 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='google/gemma-4-26B-A4B', speculative_config=None, tokenizer='google/gemma-4-26B-A4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65552, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=google/gemma-4-26B-A4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=85553) INFO 12-02 09:35:38 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_2569256d6b0e491da182c6d593a469ec backend=nccl
+(MainProcess pid=85553) INFO 12-02 09:35:38 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(MainProcess pid=85553) INFO 12-02 09:35:39 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=85553) INFO 12-02 09:35:39 [gpu_model_runner.py:4978] Starting to load model google/gemma-4-26B-A4B...
+(MainProcess pid=85553) INFO 12-02 09:35:40 [cuda.py:448] Using AttentionBackendEnum.TRITON_ATTN backend.
+(MainProcess pid=85553) INFO 12-02 09:35:40 [unquantized.py:365] Using TRITON Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+(MainProcess pid=85553) INFO 12-02 09:35:40 [cuda.py:448] Using AttentionBackendEnum.TRITON_ATTN backend.
+(MainProcess pid=85553) INFO 12-02 09:35:41 [base_loader.py:82] Initializing model took 0.641739 seconds
+(MainProcess pid=85553) INFO 12-02 09:35:41 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 48.07 GiB. Available RAM: 160.84 GiB.
+(MainProcess pid=85553) INFO 12-02 09:35:41 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:14<00:14, 15.00s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  7.03s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  8.22s/it]
+
+(MainProcess pid=85553) INFO 12-02 09:35:58 [default_loader.py:506] Loading weights took 16.48 seconds
+(MainProcess pid=85553) INFO 12-02 09:35:58 [unquantized.py:529] Using MoEPrepareAndFinalizeNoDPEPModular
+(MainProcess pid=85553) INFO 12-02 09:35:58 [unquantized.py:530] Using TritonExperts MoE backend
+(MainProcess pid=85553) INFO 12-02 09:36:00 [gpu_model_runner.py:5088] Model loading took 47.46 GiB memory and 18.674866 seconds
+(MainProcess pid=85553) INFO 12-02 09:36:00 [torch_utils.py:281] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=85553) INFO 12-02 09:36:00 [utils.py:381] Using LBNHC KV cache layout.
+(MainProcess pid=85553) WARNING 12-02 09:36:02 [fused_moe.py:1165] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.13/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=704,device_name=NVIDIA_A100-SXM4-80GB.json
+(MainProcess pid=85553) INFO 12-02 09:36:04 [gpu_worker.py:772] Available KV cache memory: 24.13 GiB
+(MainProcess pid=85553) INFO 12-02 09:36:04 [kv_cache_utils.py:1147] GPU KV cache size: 345,823 tokens, Maximum concurrency for 65,552 tokens per request: 5.28x
+(MainProcess pid=85553) INFO 12-02 09:36:04 [kv_cache_utils.py:865] kv cache group sizes (16, 16, 16, 16, 16, 32)
+(MainProcess pid=85553) INFO 12-02 09:36:04 [kv_cache_utils.py:866] kv lcm block sizes 32
+(MainProcess pid=85553) INFO 12-02 09:36:04 [gpu_worker.py:1066] Free memory on device (78.72/79.25 GiB) on startup. Desired GPU memory utilization is (0.92, 72.91 GiB). Actual usage is 48.22 GiB for consumed memory (weights + non-torch), 0.56 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25752503010` (23.98 GiB) to fit into requested memory, or `--kv-cache-memory=31993923584` (29.8 GiB) to fully utilize gpu memory. Current kv cache memory in use is 24.13 GiB.
+(MainProcess pid=85553) INFO 12-02 09:36:05 [core.py:412] init engine (profile, create kv cache, warmup model) took 4.79 s
+(MainProcess pid=85553) INFO 12-02 09:36:09 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+
+Model: google/gemma-4-26B-A4B / vLLM 0.33.0 / torch 2.14.0+cu130
+Layers: 30 (full=5, sliding=25) / last layer: full (with MoE) / attention backend: TritonAttentionImpl
+Attention layer shapes: sliding: head_dim=256, heads=16, kv_heads=8, window=1024 / full: head_dim=512, heads=16, kv_heads=2
+runner=v1 / enforce_eager=True / prefix caching=off / max_num_batched_tokens=8192 (chunked prefill)
+Fraction of K and V in the qkv_proj output: 0.20
+
+Input: text file
+  war_and_peace.txt (encoding utf-8, cleanup gutenberg, 3,206,589 chars)
+  Tokens (total): 774,037
+  Leading BOS: yes (ID 2)
+  Head: WAR AND PEACE⏎⏎By Leo Tolstoy/Tolstoi⏎⏎ …
+
+ seq_len generate ms  model ms  full sum sliding sum     last qkv_proj     attn      mlp      moe  bound A  bound B forwards
+----------------------------------------------------------------------------------------------------------------------------
+    1024        81.5      75.7      13.0       62.6     2.83     0.22     0.51     0.22     1.47   1.036x   1.038x        1
+    s0:3.2 s1:2.6 s2:2.4 s3:2.5 s4:2.5 f5:2.5 s6:2.4 s7:2.5 s8:2.4 s9:2.5 s10:2.6 f11:2.5 s12:2.4 s13:2.5 s14:2.5 s15:2.5 s16:2.3 f17:2.7 s18:2.5 s19:2.4 s20:2.5 s21:2.5 s22:2.4 f23:2.5 s24:2.5 s25:2.5 s26:2.5 s27:2.5 s28:2.4 f29:2.8
+    4096       252.3     241.1      64.9      176.1    13.11     0.88     7.14     0.63     2.95   1.053x   1.057x        1
+    s0:7.3 s1:7.0 s2:7.1 s3:7.1 s4:7.0 f5:12.9 s6:7.0 s7:7.0 s8:7.0 s9:7.0 s10:7.0 f11:12.9 s12:7.0 s13:7.0 s14:7.0 s15:7.1 s16:7.0 f17:13.0 s18:7.1 s19:7.0 s20:7.0 s21:7.0 s22:7.0 f23:13.0 s24:7.0 s25:7.1 s26:7.1 s27:7.1 s28:7.1 f29:13.1
+   16384      1379.5    1348.4     675.5      672.8   135.02     3.49   113.46     2.38    10.28   1.108x   1.111x        2
+    s0:27.1 s1:26.8 s2:26.9 s3:27.0 s4:27.0 f5:135.1 s6:27.0 s7:26.8 s8:26.8 s9:26.9 s10:26.9 f11:135.1 s12:26.9 s13:26.8 s14:26.9 s15:27.1 s16:27.0 f17:135.0 s18:26.8 s19:26.8 s20:26.7 s21:26.9 s22:27.0 f23:135.3 s24:26.8 s25:27.0 s26:26.9 s27:26.9 s28:27.0 f29:135.0
+   32768      3910.9    3856.6    2506.2     1352.1   501.64     7.05   458.57     4.76    20.45   1.147x   1.149x        4
+    s0:54.1 s1:53.7 s2:54.2 s3:54.4 s4:54.4 f5:500.8 s6:54.1 s7:53.9 s8:53.9 s9:54.1 s10:54.4 f11:501.6 s12:53.9 s13:53.8 s14:54.1 s15:54.5 s16:54.5 f17:500.9 s18:53.7 s19:53.7 s20:53.7 s21:54.2 s22:54.2 f23:501.2 s24:53.9 s25:53.9 s26:54.0 s27:54.3 s28:54.6 f29:501.6
+   65536     12580.8   12479.0    9756.2     2718.1  1948.53    14.22  1862.28     9.50    40.97   1.183x   1.185x        8
+    s0:107.9 s1:107.7 s2:109.1 s3:110.0 s4:110.0 f5:1953.4 s6:108.0 s7:108.0 s8:108.2 s9:109.4 s10:109.7 f11:1950.0 s12:107.9 s13:107.9 s14:108.7 s15:109.5 s16:109.9 f17:1951.5 s18:107.5 s19:107.7 s20:107.9 s21:109.2 s22:109.6 f23:1952.8 s24:107.9 s25:108.2 s26:108.6 s27:109.6 s28:110.3 f29:1948.5
+
+Columns:
+  generate ms = time of the whole llm.generate() (including scheduling and sampling)
+  model ms    = time of the decoder-layer stack (start of the first layer to end of the last). Upper bounds are relative to this
+  full sum / sliding sum = total time of the layers of that kind (moe = router + experts of the last layer)
+  bound A = qkv_proj stays at all tokens; attention, o_proj and MLP (incl. MoE) only for the last tokens
+  bound B = additionally, the Q (and gate) part of qkv_proj only for the last tokens
+  forwards = number of forwards in one generate (2 or more with chunked prefill)
+  Note: RoPE, q/k norm and the KV-cache write remain, so the upper bound is slightly optimistic
+
+Saved JSON: results/a100/profile_g26_c8k.json
