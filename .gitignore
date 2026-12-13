@@ -1,0 +1,6 @@
+# not redistributed: download with the command in README
+war_and_peace.txt
+# notebooks may contain tokens or credentials
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
