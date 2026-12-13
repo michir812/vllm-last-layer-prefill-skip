@@ -1,0 +1,21 @@
+$ python bench_vllm.py --compare results/a100/v35_check_compile_rev_base.json results/a100/v35_check_compile_rev_patched.json
+Input: base = text (war_and_peace.txt, 783,079 tokens in total)
+
+[Output equivalence] (chunked prefill 2048 tokens, 4 requests processed together)
+prompt len       tokens    first diverge   max top1 lp diff     min top2 gap   median near(<0.125)
+      6000        match                -           5.79e-02           0.0000    0.656         2/32
+             base output   : elle de Montmorency, and that the Duc had been kil
+      3000        match                -           4.42e-02           0.0000    0.750         3/32
+             base output   :  him to explain the origin of the Condé coat of ar
+      1500        match                -           1.02e-01           0.0000    1.875         1/32
+             base output   :  fact of a great man executing a duc or an ordinar
+       300     MISMATCH               18           9.90e-02           0.0000    0.750         2/19
+             base output   :  the dying. But he was not a statesman. He was a⏎s
+             patched output:  the dying. But he was not a statesman. He was a⏎s
+             details at divergence step 18:
+               base   : base's choice 1216 = -1.5805, patched's choice 1541 = -1.5805
+               patched: base's choice 1216 = -1.6795, patched's choice 1541 = -1.5545
+               -> top-2 gap in base: 0.0000 (at or below the logprob error level = swap of near-tied candidates)
+patched forward calls: 6
+Note: in bf16, a different computation order can change logprobs by ~1e-2, and when the top-2 candidates are nearly tied, the outputs can diverge partway
+Note: top2 gap = gap between the top-1 and top-2 logprobs at each generation step of the baseline (up to the divergence). near = number of steps where that gap is below 0.125 (about 2 bf16 steps for Qwen, 1 step for Gemma)

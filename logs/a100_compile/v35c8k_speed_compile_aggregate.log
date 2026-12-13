@@ -1,0 +1,21 @@
+$ python aggregate_decode.py --base "results/a100/v35c8k_speed_compile_base_*.json" --patched "results/a100/v35c8k_speed_compile_patched_*.json"
+base: 2 processes: results/a100/v35c8k_speed_compile_base_1.json, results/a100/v35c8k_speed_compile_base_2.json
+patched: 2 processes: results/a100/v35c8k_speed_compile_patched_1.json, results/a100/v35c8k_speed_compile_patched_2.json
+
+[Decode ms/token] (median per process, averaged across processes)
+     seq_len  base mean    ± (procs)  patch mean    ± (procs)  speedup      diff        verdict
+        1024      3.740        0.007       3.809        0.014   0.982x   +0.069ms    significant
+        4096      3.755        0.002       3.836        0.015   0.979x   +0.081ms    significant
+       16384      3.884        0.018       3.978        0.008   0.976x   +0.094ms    significant
+       32768      4.066        0.007       4.147        0.002   0.980x   +0.081ms    significant
+       65536      4.357        0.017       4.397        0.074   0.991x   +0.040ms   within noise
+
+[Prefill ms (whole generate)] (median per process, averaged across processes)
+     seq_len  base mean    ± (procs)  patch mean    ± (procs)  speedup      diff        verdict
+        1024     42.461        0.872      43.402        0.072   0.978x   +0.941ms   within noise
+        4096     76.888        0.218      75.830        0.372   1.014x   -1.059ms    significant
+       16384    308.777        0.664     297.296        0.865   1.039x  -11.481ms    significant
+       32768    704.687        0.194     666.503        0.470   1.057x  -38.183ms    significant
+       65536   1772.193        1.187    1634.196        2.989   1.084x -137.997ms    significant
+
+speedup = base / patched (>1 means the patched version is faster). verdict: whether the difference of the means exceeds about twice the error expected from the process-to-process variation

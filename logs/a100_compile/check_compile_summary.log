@@ -1,0 +1,10 @@
+# match counts; e = release1 eager JSON, c = compile JSON (same prompts)
+                  eagerB-eagerP  compB-compP  eagerB-compB  eagerB-compP
+v35 default                 4/4          3/4           2/4           3/4
+v35 rev                     4/4          3/4           3/4           2/4
+v35 odd                     4/4          4/4           0/4           0/4
+g26 default                 4/4          3/4           1/4           1/4
+g26 rev                     4/4          4/4           2/4           2/4
+g26 odd                     3/4          3/4           0/4           0/4
+g26 default cache            8/8          5/8           3/8           4/8
+g26 odd cache               7/8          4/8           1/8           1/8

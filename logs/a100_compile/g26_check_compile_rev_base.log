@@ -1,0 +1,84 @@
+$ VLLM_DISABLE_COMPILE_CACHE=1 python bench_vllm.py --model google/gemma-4-26B-A4B --mode base --eager no --patch-module vllm_last_layer_skip_compile --task check --prompt-file war_and_peace.txt --prompt-offset 2000 --check-lens 6000,3000,1500,300  --gpu-memory-utilization 0.92 --json results/a100/g26_check_compile_rev_base.json
+W1211 15:05:11.846000 155559 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 15:05:11.846000 155559 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 15:05:11.847000 155559 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Model: google/gemma-4-26B-A4B / mode=base / patch=vllm_last_layer_skip_compile / task=check / runner=v1 / eager=no / vLLM 0.33.0 / torch 2.14.0+cu130
+(MainProcess pid=155559) INFO 12-11 15:05:21 [startup.py:96] non-default args: {'max_model_len': 6048, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 4, 'disable_log_stats': True, 'language_model_only': True, 'model': 'google/gemma-4-26B-A4B'}
+(MainProcess pid=155559) WARNING 12-11 15:05:22 [arg_utils.py:1984] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=155559) INFO 12-11 15:05:23 [model.py:744] Resolved architecture: Gemma4ForConditionalGeneration
+(MainProcess pid=155559) INFO 12-11 15:05:23 [model.py:2170] Using max model len 6048
+(MainProcess pid=155559) WARNING 12-11 15:05:23 [model.py:1116] Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1511.53it/s]
+(MainProcess pid=155559) INFO 12-11 15:05:27 [model.py:964] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=155559) INFO 12-11 15:05:27 [model.py:1021] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=155559) INFO 12-11 15:05:27 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(MainProcess pid=155559) INFO 12-11 15:05:27 [config.py:364] Gemma4 model has heterogeneous head dimensions {'sliding_attention': 256, 'full_attention': 512}. FA4 not available, forcing TRITON_ATTN backend.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  1.43it/s]Parse safetensors files: 100%|██████████| 2/2 [00:01<00:00,  1.64it/s]Parse safetensors files: 100%|██████████| 2/2 [00:01<00:00,  1.61it/s]
+(MainProcess pid=155559) INFO 12-11 15:05:28 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=155559) INFO 12-11 15:05:37 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='google/gemma-4-26B-A4B', speculative_config=None, tokenizer='google/gemma-4-26B-A4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=6048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=google/gemma-4-26B-A4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=155559) INFO 12-11 15:05:38 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_ed8e133af04642a7989a82503be4663a backend=nccl
+(MainProcess pid=155559) INFO 12-11 15:05:38 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(MainProcess pid=155559) INFO 12-11 15:05:39 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=155559) INFO 12-11 15:05:40 [gpu_model_runner.py:4978] Starting to load model google/gemma-4-26B-A4B...
+(MainProcess pid=155559) INFO 12-11 15:05:40 [cuda.py:448] Using AttentionBackendEnum.TRITON_ATTN backend.
+(MainProcess pid=155559) INFO 12-11 15:05:40 [unquantized.py:365] Using TRITON Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+(MainProcess pid=155559) INFO 12-11 15:05:40 [cuda.py:448] Using AttentionBackendEnum.TRITON_ATTN backend.
+(MainProcess pid=155559) INFO 12-11 15:05:41 [base_loader.py:82] Initializing model took 0.711544 seconds
+(MainProcess pid=155559) INFO 12-11 15:05:41 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 48.07 GiB. Available RAM: 161.97 GiB.
+(MainProcess pid=155559) INFO 12-11 15:05:41 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:15<00:15, 15.07s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  7.04s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  8.25s/it]
+
+(MainProcess pid=155559) INFO 12-11 15:05:58 [default_loader.py:506] Loading weights took 16.53 seconds
+(MainProcess pid=155559) INFO 12-11 15:05:59 [unquantized.py:529] Using MoEPrepareAndFinalizeNoDPEPModular
+(MainProcess pid=155559) INFO 12-11 15:05:59 [unquantized.py:530] Using TritonExperts MoE backend
+(MainProcess pid=155559) INFO 12-11 15:06:00 [gpu_model_runner.py:5088] Model loading took 47.47 GiB memory and 19.095653 seconds
+(MainProcess pid=155559) INFO 12-11 15:06:00 [torch_utils.py:281] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=155559) INFO 12-11 15:06:00 [utils.py:381] Using LBNHC KV cache layout.
+(MainProcess pid=155559) INFO 12-11 15:06:01 [monitor.py:40] [backbone] Starting torch.compile
+(MainProcess pid=155559) INFO 12-11 15:06:19 [backends.py:1123] [backbone] vLLM's torch.compile cache is disabled.
+(MainProcess pid=155559) INFO 12-11 15:06:19 [backends.py:1187] [backbone] Dynamo bytecode transform time: 17.47 s
+(MainProcess pid=155559) INFO 12-11 15:06:19 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 0.58 s
+(MainProcess pid=155559) WARNING 12-11 15:06:21 [fused_moe.py:1165] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.13/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=704,device_name=NVIDIA_A100-SXM4-80GB.json
+(MainProcess pid=155559) INFO 12-11 15:06:21 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 20.01 s in total
+(MainProcess pid=155559) INFO 12-11 15:06:23 [gpu_model_runner.py:6304] Profiling CUDA graph memory: PIECEWISE=4 (largest=8), FULL=3 (largest=4)
+(MainProcess pid=155559) INFO 12-11 15:06:26 [gpu_model_runner.py:6409] Estimated CUDA graph memory: 0.06 GiB total
+(MainProcess pid=155559) INFO 12-11 15:06:26 [gpu_worker.py:772] Available KV cache memory: 25.05 GiB
+(MainProcess pid=155559) INFO 12-11 15:06:26 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9192 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9208. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=155559) INFO 12-11 15:06:26 [kv_cache_utils.py:1147] GPU KV cache size: 138,345 tokens, Maximum concurrency for 6,048 tokens per request: 22.87x
+(MainProcess pid=155559) INFO 12-11 15:06:26 [kv_cache_utils.py:865] kv cache group sizes (16, 16, 16, 16, 16, 32)
+(MainProcess pid=155559) INFO 12-11 15:06:26 [kv_cache_utils.py:866] kv lcm block sizes 32
+(MainProcess pid=155559) INFO 12-11 15:06:26 [kernel_warmup.py:179] JIT kernel warmup starting.
+JIT kernel warmup (26 compile keys):   0%|          | 0/5 [00:00<?, ?kernel/s]JIT kernel warmup (26 compile keys): 100%|██████████| 5/5 [00:00<00:00, 88.21kernel/s, ComputeSlotMappingKernel (2 keys)]
+(MainProcess pid=155559) INFO 12-11 15:06:26 [kernel_warmup.py:192] JIT kernel warmup finished in 0.07s.
+(MainProcess pid=155559) INFO 12-11 15:06:26 [gpu_model_runner.py:6470] Rank 0: Torch profiler disabled for CUDA graph capture
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 1/4 [00:00<00:00,  9.42it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  50%|█████     | 2/4 [00:00<00:00,  9.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▌  | 3/4 [00:00<00:00,  9.80it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 4/4 [00:00<00:00,  8.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 4/4 [00:00<00:00,  9.02it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/3 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  33%|███▎      | 1/3 [00:00<00:00,  9.10it/s]Capturing CUDA graphs (decode, FULL):  67%|██████▋   | 2/3 [00:00<00:00,  9.13it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 3/3 [00:00<00:00,  8.86it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 3/3 [00:00<00:00,  8.92it/s]
+(MainProcess pid=155559) INFO 12-11 15:06:28 [gpu_model_runner.py:6516] Graph capturing finished in 2 secs, took 0.04 GiB
+(MainProcess pid=155559) INFO 12-11 15:06:28 [gpu_worker.py:1003] CUDA graph pool memory: 0.04 GiB (actual), 0.06 GiB (estimated), difference: 0.02 GiB (43.5%).
+(MainProcess pid=155559) INFO 12-11 15:06:28 [gpu_worker.py:1066] Free memory on device (78.72/79.25 GiB) on startup. Desired GPU memory utilization is (0.92, 72.91 GiB). Actual usage is 47.68 GiB for consumed memory (weights + non-torch), 0.18 GiB for peak activation, and 0.04 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=26688881378` (24.86 GiB) to fit into requested memory, or `--kv-cache-memory=32930301952` (30.67 GiB) to fully utilize gpu memory. Current kv cache memory in use is 25.05 GiB.
+(MainProcess pid=155559) INFO 12-11 15:06:29 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=155559) INFO 12-11 15:06:30 [core.py:405] init engine (profile, create kv cache, warmup model) took 29.29 s (compilation: 20.01 s)
+(MainProcess pid=155559) INFO 12-11 15:06:34 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Input: text file
+  war_and_peace.txt (encoding utf-8, cleanup gutenberg, 3,206,589 chars)
+  Tokens (total): 774,037
+  Leading BOS: yes (ID 2)
+  Head: WAR AND PEACE⏎⏎By Leo Tolstoy/Tolstoi⏎⏎ …
+(MainProcess pid=155559) WARNING 12-11 15:06:38 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+  prompt       6000:
+      prompt tail: …ed one another; and the ladies looked⏎ag
+      generated  : itated and listened with bated breath. But the vicomte’s sto
+  prompt       3000:
+      prompt tail: …tions, French society—I⏎mean good French
+      generated  :  society—has been so weakened that it will be unable to⏎resi
+  prompt       1500:
+      prompt tail: …n rather silly look, which seemed to⏎ask
+      generated  : : “Why are you all so angry with me?”⏎⏎“I don’t know,” he sa
+  prompt        300:
+      prompt tail: …chman would speak after spending about a
+      generated  :  year in Russia.⏎⏎“A Moscow lady, a widow, was going to a ba
+Saved JSON: results/a100/g26_check_compile_rev_base.json

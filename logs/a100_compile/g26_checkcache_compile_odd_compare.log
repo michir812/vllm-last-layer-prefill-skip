@@ -1,0 +1,44 @@
+$ python bench_vllm.py --compare results/a100/g26_checkcache_compile_odd_base.json results/a100/g26_checkcache_compile_odd_patched.json
+Input: base = text (war_and_peace.txt, 774,037 tokens in total)
+
+[Output equivalence] (chunked prefill 2048 tokens, 4 requests processed together; prefix cache on: rows "len+append" are the 2nd run, with the original prompt read from the cache)
+prompt len       tokens    first diverge   max top1 lp diff     min top2 gap   median near(<0.125)
+       777        match                -           6.18e-02           0.0000    0.875         1/32
+             base output   :  has become the enemy of all mankind.”⏎⏎“You are a
+      4500     MISMATCH                6           6.80e-02           0.1250    1.750          0/7
+             base output   :  arm on the back of the sofa and⏎looked at the vic
+             patched output:  arm on the back of the chair and⏎looked at the vi
+             details at divergence step 6:
+               base   : base's choice 27210 = -0.7720, patched's choice 9048 = -0.8970
+               patched: base's choice 27210 = -0.8400, patched's choice 9048 = -0.8400
+               -> top-2 gap in base: 0.1250 (at or below the logprob error level = swap of near-tied candidates)
+       123        match                -           6.57e-02           0.1250    1.000         0/32
+             base output   :  smile.⏎⏎“I am very glad to have met you,” she sai
+      2049        match                -           2.99e-02           0.0000    0.937         4/32
+             base output   :  for you,” said⏎Prince Vasíli, “but I have no infl
+   777+256        match                -           9.15e-02           0.0000    0.688         3/32
+             base output   :  our good and virtuous sovereign,⏎but of the other
+  4500+256     MISMATCH               21           4.26e-02           0.1250    1.812         0/22
+             base output   :  but⏎speaks only for himself, “if he remains on th
+             patched output:  but⏎speaks only for himself, “if he remains on th
+             details at divergence step 21:
+               base   : base's choice 25958 = -2.3070, patched's choice 7830 = -2.4320
+               patched: base's choice 25958 = -2.3496, patched's choice 7830 = -2.3496
+               -> top-2 gap in base: 0.1250 (at or below the logprob error level = swap of near-tied candidates)
+   123+256     MISMATCH               25           8.74e-02           0.0000    0.875         3/26
+             base output   :  over to⏎Napoleon.”⏎⏎“That is not true,” said Prin
+             patched output:  over to⏎Napoleon.”⏎⏎“That is not true,” said Prin
+             details at divergence step 25:
+               base   : base's choice 529 = -1.2478, patched's choice 4598 = -1.2478
+               patched: base's choice 529 = -1.3272, patched's choice 4598 = -1.2022
+               -> top-2 gap in base: 0.0000 (at or below the logprob error level = swap of near-tied candidates)
+  2049+256     MISMATCH                8           8.44e-02           0.0000    0.625          1/9
+             base output   :  this remark, the vicomte, as if he had not notice
+             patched output:  this remark, the vicomte, with a bow, left the ro
+             details at divergence step 8:
+               base   : base's choice 618 = -2.2361, patched's choice 607 = -2.3611
+               patched: base's choice 618 = -2.3205, patched's choice 607 = -2.3205
+               -> top-2 gap in base: 0.1250 (at or below the logprob error level = swap of near-tied candidates)
+patched forward calls: 5
+Note: in bf16, a different computation order can change logprobs by ~1e-2, and when the top-2 candidates are nearly tied, the outputs can diverge partway
+Note: top2 gap = gap between the top-1 and top-2 logprobs at each generation step of the baseline (up to the divergence). near = number of steps where that gap is below 0.125 (about 2 bf16 steps for Qwen, 1 step for Gemma)
